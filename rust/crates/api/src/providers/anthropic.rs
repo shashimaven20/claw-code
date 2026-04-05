@@ -1148,7 +1148,7 @@ mod tests {
     #[test]
     fn message_request_stream_helper_sets_stream_true() {
         let request = MessageRequest {
-            model: "claude-opus-4-6".to_string(),
+            model: "qwen2.5-coder".to_string(),
             max_tokens: 64,
             messages: vec![],
             system: None,

@@ -132,9 +132,9 @@ pub fn resolve_model_alias(model: &str) -> String {
         .find_map(|(alias, metadata)| {
             (*alias == lower).then_some(match metadata.provider {
                 ProviderKind::Anthropic => match *alias {
-                    "opus" => "claude-opus-4-6",
-                    "sonnet" => "claude-sonnet-4-6",
-                    "haiku" => "claude-haiku-4-5-20251213",
+                    "opus" => "qwen-opus-4-6",
+                    "sonnet" => "qwen-sonnet-4-6",
+                    "haiku" => "qwen-haiku-4-5-20251213",
                     _ => trimmed,
                 },
                 ProviderKind::Xai => match *alias {
@@ -207,11 +207,11 @@ pub fn max_tokens_for_model(model: &str) -> u32 {
 pub fn model_token_limit(model: &str) -> Option<ModelTokenLimit> {
     let canonical = resolve_model_alias(model);
     match canonical.as_str() {
-        "claude-opus-4-6" => Some(ModelTokenLimit {
+        "qwen-opus-4-6" => Some(ModelTokenLimit {
             max_output_tokens: 32_000,
             context_window_tokens: 200_000,
         }),
-        "claude-sonnet-4-6" | "claude-haiku-4-5-20251213" => Some(ModelTokenLimit {
+        "qwen-sonnet-4-6" | "qwen-haiku-4-5-20251213" => Some(ModelTokenLimit {
             max_output_tokens: 64_000,
             context_window_tokens: 200_000,
         }),
